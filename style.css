@@ -1,0 +1,218 @@
+:root {
+    --bg: #050505;
+    --neon: #00ff88;
+    --cyan: #00e5ff;
+    --text: #eafff3;
+    --dim: #5a7a68;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* grade sutil de fundo */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 255, 136, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 72%);
+    mask-image: radial-gradient(ellipse at center, black 25%, transparent 72%);
+    pointer-events: none;
+}
+
+/* blobs de luz flutuando */
+.bg-glow {
+    position: fixed;
+    width: 60vmax;
+    height: 60vmax;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.14;
+    pointer-events: none;
+}
+
+.bg-glow--1 {
+    background: var(--neon);
+    top: -28vmax;
+    left: -22vmax;
+    animation: drift1 16s ease-in-out infinite alternate;
+}
+
+.bg-glow--2 {
+    background: var(--cyan);
+    bottom: -28vmax;
+    right: -22vmax;
+    animation: drift2 20s ease-in-out infinite alternate;
+}
+
+@keyframes drift1 {
+    to { transform: translate(9vmax, 7vmax) scale(1.15); }
+}
+
+@keyframes drift2 {
+    to { transform: translate(-8vmax, -6vmax) scale(1.2); }
+}
+
+.widget {
+    position: relative;
+    z-index: 1;
+    width: min(92vw, 560px);
+    text-align: center;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(18px, 4vh, 30px);
+}
+
+.shift-label {
+    font-size: clamp(0.68rem, 2.6vw, 0.82rem);
+    font-weight: 800;
+    letter-spacing: 0.42em;
+    color: var(--dim);
+    text-transform: uppercase;
+}
+
+.counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 12.5vw, 5.4rem);
+    line-height: 1.05;
+    color: var(--text);
+    text-shadow:
+        0 0 8px rgba(0, 255, 136, 0.9),
+        0 0 28px rgba(0, 255, 136, 0.5),
+        0 0 80px rgba(0, 255, 136, 0.28);
+    animation: glowPulse 2.6s ease-in-out infinite;
+    white-space: nowrap;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        text-shadow:
+            0 0 8px rgba(0, 255, 136, 0.9),
+            0 0 28px rgba(0, 255, 136, 0.5),
+            0 0 80px rgba(0, 255, 136, 0.28);
+    }
+    50% {
+        text-shadow:
+            0 0 14px rgba(0, 255, 136, 1),
+            0 0 48px rgba(0, 255, 136, 0.75),
+            0 0 120px rgba(0, 255, 136, 0.45);
+    }
+}
+
+.progress {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.progress__track {
+    width: 100%;
+    height: 12px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(0, 255, 136, 0.12);
+    overflow: hidden;
+}
+
+.progress__fill {
+    position: relative;
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--cyan), var(--neon));
+    box-shadow:
+        0 0 12px rgba(0, 255, 136, 0.7),
+        0 0 30px rgba(0, 229, 255, 0.35);
+    overflow: hidden;
+}
+
+.progress__shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: shine 2.8s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0%   { transform: translateX(-100%); }
+    55%  { transform: translateX(100%); }
+    100% { transform: translateX(100%); }
+}
+
+.progress__meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(0.72rem, 2.8vw, 0.85rem);
+    font-weight: 500;
+    color: var(--dim);
+}
+
+.progress__meta span:first-child {
+    color: var(--neon);
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.55);
+}
+
+.rate {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(0.78rem, 3.1vw, 0.95rem);
+    font-weight: 500;
+    color: #79f2b4;
+    animation: ratePulse 1s ease-in-out infinite;
+}
+
+@keyframes ratePulse {
+    0%, 100% { opacity: 0.55; }
+    50%      { opacity: 1; }
+}
+
+.status-wrap {
+    min-height: 2.4em;
+    display: grid;
+    place-items: center;
+}
+
+.status {
+    font-size: clamp(0.95rem, 3.8vw, 1.15rem);
+    font-weight: 600;
+    color: var(--text);
+    opacity: 0.92;
+}
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.particles span {
+    position: absolute;
+    border-radius: 50%;
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+    <title>Quanto Já Fiz — Contador de Ganhos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-glow bg-glow--1"></div>
+    <div class="bg-glow bg-glow--2"></div>
+
+    <main class="widget">
+        <div class="shift-label">TURNO&nbsp;&nbsp;15H — 23H</div>
+
+        <h1 class="counter" id="counter">R$ 0,0000</h1>
+
+        <div class="progress">
+            <div class="progress__track">
+                <div class="progress__fill" id="progressFill">
+                    <div class="progress__shine"></div>
+                </div>
+            </div>
+            <div class="progress__meta">
+                <span id="progressPct">0%</span>
+                <span id="progressGoal">meta R$ 100</span>
+            </div>
+        </div>
+
+        <div class="rate" id="rate"></div>
+
+        <div class="status-wrap">
+            <div class="status" id="status"></div>
+        </div>
+    </main>
+
+    <div class="particles" id="particles"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
